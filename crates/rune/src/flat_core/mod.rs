@@ -460,6 +460,7 @@ mod native {
                     }
                 }
                 WindowEvent::RedrawRequested => effects.push(Effect::Redraw),
+                WindowEvent::Occluded(false) => request_redraw = true,
                 _ => {}
             }
             if request_redraw {
